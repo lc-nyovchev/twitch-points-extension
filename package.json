@@ -10,10 +10,10 @@
   "author": "lc-nyovchev",
   "license": "MIT",
   "devDependencies": {
-    "vite": "^8.3.5",
+    "vite": "^8.3.8",
     "vitest": "^4.1.12",
-    "vanjs-core": "^1.6.0",
-    "vanjs-ext": "^0.6.3",
-    "jsdom": "^29.1.1"
+    "vanjs-core": "^1.6.2",
+    "vanjs-ext": "^0.6.4",
+    "jsdom": "^31.0.1"
   }
 }
