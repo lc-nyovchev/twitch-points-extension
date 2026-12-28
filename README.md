@@ -1,3 +1,5 @@
+![Made in the EU](docs/assets/made-in-the-eu.svg)
+
 # Twitch Points
 A `manifest v3` Chrome/Chromium extension for automatically claiming Twitch points
 
