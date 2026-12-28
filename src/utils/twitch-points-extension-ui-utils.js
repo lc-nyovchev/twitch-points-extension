@@ -23,7 +23,21 @@ export class InterfaceElementsBuilder {
 		)
 	}
 	createHeader() {
-		return h2(UI_CONSTANTS.DEFAULT_TITLE)
+		return div(
+			{
+				class: 'header-container'
+			},
+			h2(UI_CONSTANTS.DEFAULT_TITLE),
+			this.createVersionInfo()
+		)
+	}
+	createVersionInfo() {
+		return div(
+			{
+				class: 'version-info-container'
+			},
+			this.storageUtils.getVersion()
+		)
 	}
 	createDedication() {
 		return h3(UI_CONSTANTS.CONTROLS.DEDICATION.DEFAULT_DEDICATION)

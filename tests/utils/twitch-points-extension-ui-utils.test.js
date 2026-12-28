@@ -23,9 +23,30 @@ describe('ui-utils', () => {
 	})
 	describe('InterfaceElementsBuilder', () => {
 		describe('createHeader', () => {
+			beforeEach(({ engineUtils }) => {
+				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.3.0')
+			})
 			it('should generate the proper header', async ({ interfaceBuilder }) => {
 				const header = testUtils.mockVanJSRender(interfaceBuilder.createHeader())
-				expect(header.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml(`<h2>${UI_CONSTANTS.DEFAULT_TITLE}</h2>`))
+				expect(header.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml(`
+					<div class="header-container">
+						<h2>${UI_CONSTANTS.DEFAULT_TITLE}</h2>
+						<div class="version-info-container">1.3.0</div>
+					</div>
+				`))
+			})
+		})
+		describe('createVersionInfo', () => {
+			beforeEach(({ engineUtils }) => {
+				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.3.0')
+			})
+			it('should generate the proper version', async ({ interfaceBuilder, engineUtils }) => {
+				const version = testUtils.mockVanJSRender(interfaceBuilder.createVersionInfo())
+
+				expect(version.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml('<div class="version-info-container">1.3.0</div>'))
+				await testUtils.verifyAsync(() => {
+					expect(engineUtils.runtime().getVersion).toHaveBeenCalled()
+				})
 			})
 		})
 		describe('createDedication', () => {
