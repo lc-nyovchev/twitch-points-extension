@@ -135,11 +135,11 @@ describe('StorageUtils', () => {
 	})
 	describe('getVersion', () => {
 		it('should call the proper internals', ({ storageUtils, engineUtils }) => {
-			vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.3.0')
+			vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.4.0')
 
 			const version = storageUtils.getVersion()
 
-			expect(version).toBe('1.3.0')
+			expect(version).toBe('1.4.0')
 			expect(engineUtils.runtime).toHaveBeenCalled()
 			expect(engineUtils.runtime().getVersion).toHaveBeenCalled()
 		})
