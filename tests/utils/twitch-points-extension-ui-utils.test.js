@@ -23,31 +23,25 @@ describe('ui-utils', () => {
 	})
 	describe('InterfaceElementsBuilder', () => {
 		describe('createHeader', () => {
-			beforeEach(({ engineUtils }) => {
-				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.4.0')
-			})
 			it('should generate the proper header', async ({ interfaceBuilder }) => {
 				const header = testUtils.mockVanJSRender(interfaceBuilder.createHeader())
 				expect(header.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml(`
 					<div class="header-container">
 						<h2>${UI_CONSTANTS.DEFAULT_TITLE}</h2>
 						<div class="version-info-container">
-							1.4.0
+							${testUtils.getManifestVersion()}
 						</div>
 					</div>
 				`))
 			})
 		})
 		describe('createVersionInfo', () => {
-			beforeEach(({ engineUtils }) => {
-				vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.4.0')
-			})
 			it('should generate the proper version', async ({ interfaceBuilder, engineUtils }) => {
 				const version = testUtils.mockVanJSRender(interfaceBuilder.createVersionInfo())
 
 				expect(version.outerHTML).toMatchInlineSnapshot(testUtils.sanitizeHtml(`
 					<div class="version-info-container">
-						1.4.0
+						${testUtils.getManifestVersion()}
 					</div>
 				`))
 				await testUtils.verifyAsync(() => {
