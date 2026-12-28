@@ -23,6 +23,16 @@
     width: 100%;
 }
 
+.header-container {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.version-info-container {
+    font-size: 0.5rem;
+}
+
 .color-switcher {
     flex: 0 0 50%;
     justify-content: right;

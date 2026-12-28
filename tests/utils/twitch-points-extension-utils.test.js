@@ -133,6 +133,17 @@ describe('StorageUtils', () => {
 			expect(engineUtils.storageGet).toHaveBeenCalled()
 		})
 	})
+	describe('getVersion', () => {
+		it('should call the proper internals', ({ storageUtils, engineUtils }) => {
+			vi.spyOn(engineUtils.runtime(), 'getVersion').mockReturnValue('1.3.0')
+
+			const version = storageUtils.getVersion()
+
+			expect(version).toBe('1.3.0')
+			expect(engineUtils.runtime).toHaveBeenCalled()
+			expect(engineUtils.runtime().getVersion).toHaveBeenCalled()
+		})
+	})
 	describe('getPoints', () => {
 		it('should return an empty object if things are not set', async ({ storageUtils, engineUtils }) => {
 			engineUtils.storageGet.mockResolvedValueOnce({})

@@ -76,6 +76,9 @@ export class StorageUtils {
             return currentTheme
         }
     }
+    getVersion() {
+        return this.engineUtils.runtime().getVersion()
+    }
     async getPoints() {
         const points = await this.engineUtils.storageGet()
         delete points[STORAGE_CONSTANTS.THEME.KEY]
